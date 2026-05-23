@@ -201,8 +201,8 @@
         function formatearMoneda(valor) {
             return new Intl.NumberFormat('es-ES', {
                 style: 'currency',
-                currency: 'USD',
-                maximumFractionDigits: 2
+                currency: 'COP',
+                maximumFractionDigits: 0
             }).format(valor || 0);
         }
 
