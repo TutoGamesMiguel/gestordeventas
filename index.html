@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Ventas y Clientes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container app-shell">
+        <header class="cabecera-principal">
+            <div>
+                <h1>📊 Gestión de ventas y clientes</h1>
+                <p>Administra productos, clientes, ventas e inventario desde una sola aplicación.</p>
+            </div>
+            <div id="mensajeEstado" class="mensaje-estado" aria-live="polite"></div>
+        </header>
+
+        <div class="filtros moduladores">
+            <button class="filtro-btn activo" data-vista="dashboard">Inicio</button>
+            <button class="filtro-btn" data-vista="productos">Productos</button>
+            <button class="filtro-btn" data-vista="clientes">Clientes</button>
+            <button class="filtro-btn" data-vista="ventas">Ventas</button>
+            <button class="filtro-btn" data-vista="reportes">Reportes</button>
+        </div>
+
+        <section id="dashboardPanel" class="panel-vista visible">
+            <div class="tarjetas-resumen">
+                <article class="tarjeta-resumen">
+                    <span>Productos</span>
+                    <strong id="resumenProductos">0</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>Clientes</span>
+                    <strong id="resumenClientes">0</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>Ventas</span>
+                    <strong id="resumenVentas">0</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>Ingresos</span>
+                    <strong id="resumenIngresos">$0.00</strong>
+                </article>
+            </div>
+
+            <div class="panel-secundario">
+                <div>
+                    <h2>Inventario rápido</h2>
+                    <div id="dashboardStockBajo" class="lista-registros"></div>
+                </div>
+                <div>
+                    <h2>Ventas recientes</h2>
+                    <div id="dashboardVentasRecientes" class="lista-registros"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="productosPanel" class="panel-vista">
+            <div class="panel-titulo">
+                <h2>Productos</h2>
+                <p>Alta, edición y control de stock.</p>
+            </div>
+
+            <div class="formulario-grid">
+                <input type="text" id="productoNombre" placeholder="Nombre del producto" autocomplete="off">
+                <input type="number" id="productoPrecio" placeholder="Precio" min="0" step="0.01">
+                <input type="number" id="productoStock" placeholder="Stock" min="0" step="1">
+                <input type="text" id="productoCategoria" placeholder="Categoría" autocomplete="off">
+                <button id="btnGuardarProducto">Guardar producto</button>
+                <button id="btnLimpiarProducto" class="btn-limpiar" type="button">Limpiar</button>
+            </div>
+
+            <div class="busqueda-row">
+                <input type="text" id="buscarProducto" placeholder="Buscar producto, categoría o stock..." autocomplete="off">
+            </div>
+
+            <div id="listaProductos" class="lista-registros"></div>
+        </section>
+
+        <section id="clientesPanel" class="panel-vista">
+            <div class="panel-titulo">
+                <h2>Clientes</h2>
+                <p>Registro básico para asociar ventas y seguimiento.</p>
+            </div>
+
+            <div class="formulario-grid">
+                <input type="text" id="clienteNombre" placeholder="Nombre completo" autocomplete="off">
+                <input type="text" id="clienteTelefono" placeholder="Teléfono" autocomplete="off">
+                <input type="email" id="clienteCorreo" placeholder="Correo electrónico" autocomplete="off">
+                <button id="btnGuardarCliente">Guardar cliente</button>
+                <button id="btnLimpiarCliente" class="btn-limpiar" type="button">Limpiar</button>
+            </div>
+
+            <div class="busqueda-row">
+                <input type="text" id="buscarCliente" placeholder="Buscar cliente, teléfono o correo..." autocomplete="off">
+            </div>
+
+            <div id="listaClientes" class="lista-registros"></div>
+        </section>
+
+        <section id="ventasPanel" class="panel-vista">
+            <div class="panel-titulo">
+                <h2>Ventas</h2>
+                <p>Selecciona un cliente, agrega productos y procesa la venta.</p>
+            </div>
+
+            <div class="formulario-grid ventas-grid">
+                <select id="ventaCliente"></select>
+                <select id="ventaProducto"></select>
+                <input type="number" id="ventaCantidad" placeholder="Cantidad" min="1" step="1">
+                <button id="btnAgregarDetalleVenta" type="button">Agregar al detalle</button>
+                <button id="btnProcesarVenta" type="button">Procesar venta</button>
+            </div>
+
+            <div class="panel-subseccion">
+                <h3>Detalle de venta actual</h3>
+                <div id="listaDetalleVenta" class="lista-registros"></div>
+                <div class="total-venta" id="totalVentaActual">Total actual: $0.00</div>
+            </div>
+
+            <div class="busqueda-row">
+                <input type="text" id="buscarVenta" placeholder="Buscar en historial de ventas..." autocomplete="off">
+            </div>
+
+            <div id="listaVentas" class="lista-registros"></div>
+        </section>
+
+        <section id="reportesPanel" class="panel-vista">
+            <div class="panel-titulo">
+                <h2>Reportes</h2>
+                <p>Historial de ventas y métricas básicas.</p>
+            </div>
+
+            <div class="tarjetas-resumen reportes-resumen">
+                <article class="tarjeta-resumen">
+                    <span>Total ventas</span>
+                    <strong id="reporteCantidadVentas">0</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>Ingresos</span>
+                    <strong id="reporteIngresos">$0.00</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>Stock bajo</span>
+                    <strong id="reporteStockBajo">0</strong>
+                </article>
+                <article class="tarjeta-resumen">
+                    <span>Ticket promedio</span>
+                    <strong id="reporteTicketPromedio">$0.00</strong>
+                </article>
+            </div>
+
+            <div class="panel-subseccion">
+                <h3>Productos con menor stock</h3>
+                <div id="listaStockBajo" class="lista-registros"></div>
+            </div>
+
+            <div class="panel-subseccion">
+                <h3>Historial de ventas</h3>
+                <div id="listaHistorialVentas" class="lista-registros"></div>
+            </div>
+
+            <div class="acciones-reportes">
+                <button id="btnExportarJSON" type="button" class="btn-secundario">Exportar JSON</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
